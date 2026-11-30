@@ -52,53 +52,37 @@ function updateIslandClock() {
 updateIslandClock();
 window.setInterval(updateIslandClock, 60_000);
 
-const pageAccentLayer = document.querySelector(".page-accent-layer");
-function renderPageAccents() {
-  const width = document.documentElement.clientWidth;
-  const height = document.documentElement.scrollHeight;
-  const accentTypes = ["circle", "square", "triangle", "cross"];
-  const fragment = document.createDocumentFragment();
-  const placements = [];
-  const targetCount = Math.round((width * height) / 65000);
-  const minimumSpacing = 145;
-  const edgePadding = 60;
+const dynamicIsland = document.querySelector(".dynamic-island");
+const aboutSection = document.querySelector(".about");
+let islandHideTimeout;
 
-  pageAccentLayer.style.height = `${height}px`;
-  for (let attempt = 0; attempt < targetCount * 40 && placements.length < targetCount; attempt += 1) {
-    const x = edgePadding + Math.random() * Math.max(0, width - edgePadding * 2);
-    const y = edgePadding + Math.random() * Math.max(0, height - edgePadding * 2);
-    if (placements.some((point) => Math.hypot(point.x - x, point.y - y) < minimumSpacing)) continue;
+function updateIslandVisibility() {
+  if (!dynamicIsland || !aboutSection) return;
+  const shouldShow = aboutSection.getBoundingClientRect().bottom <= 96;
 
-    const accent = document.createElement("span");
-    const type = accentTypes[Math.floor(Math.random() * accentTypes.length)];
-    accent.className = `page-accent page-accent--${type}`;
-    accent.style.left = `${(x / width) * 100}%`;
-    accent.style.top = `${y}px`;
-    accent.style.opacity = String(0.18 + Math.random() * 0.25);
-    accent.style.setProperty("--accent-rotation", `${Math.round(Math.random() * 360)}deg`);
-    placements.push({ x, y });
-    fragment.append(accent);
+  if (shouldShow) {
+    window.clearTimeout(islandHideTimeout);
+    dynamicIsland.classList.remove("is-hiding");
+    dynamicIsland.classList.add("is-visible");
+    dynamicIsland.style.pointerEvents = "auto";
+  } else if (dynamicIsland.classList.contains("is-visible")) {
+    dynamicIsland.classList.remove("is-visible");
+    dynamicIsland.style.pointerEvents = "none";
+    if (reduceMotion) {
+      dynamicIsland.classList.remove("is-hiding");
+    } else {
+      dynamicIsland.classList.add("is-hiding");
+      islandHideTimeout = window.setTimeout(() => {
+        if (dynamicIsland.classList.contains("is-visible")) return;
+        dynamicIsland.classList.remove("is-hiding");
+      }, 240);
+    }
   }
-  pageAccentLayer.replaceChildren(fragment);
 }
-renderPageAccents();
-function updateAccentParallax() {
-  pageAccentLayer.style.setProperty("--accent-parallax-y", `${window.scrollY * 0.08}px`);
-}
-if (!reduceMotion) {
-  window.addEventListener("scroll", updateAccentParallax, { passive: true });
-  updateAccentParallax();
-}
-let accentResizeFrame = 0;
-const pageSizeObserver = new ResizeObserver(() => {
-  if (accentResizeFrame) return;
-  accentResizeFrame = window.requestAnimationFrame(() => {
-    accentResizeFrame = 0;
-    renderPageAccents();
-  });
-});
-pageSizeObserver.observe(document.body);
-window.addEventListener("resize", renderPageAccents);
+
+window.addEventListener("scroll", updateIslandVisibility, { passive: true });
+window.addEventListener("resize", updateIslandVisibility);
+updateIslandVisibility();
 
 if (!reduceMotion) {
   const updateTriangleParallax = () => {
@@ -110,124 +94,6 @@ if (!reduceMotion) {
   window.addEventListener("scroll", updateTriangleParallax, { passive: true });
   window.addEventListener("resize", updateTriangleParallax);
   updateTriangleParallax();
-}
-
-if (!reduceMotion) {
-  const sootTrail = document.querySelector(".soot-trail");
-  const sootBall = document.querySelector(".soot-ball");
-  const sootParticles = Array.from(document.querySelectorAll(".soot-particle"));
-  const sootHistory = [];
-  const hoverTargets = "a, button, [role='button'], .skill-list li, .card, .hero-name, .hello, .role, h1, h2, h3, p, img";
-  let sootFrame = 0;
-  let sootFadeTimeout;
-  let highlightedTarget;
-  let sootTarget = getSootPathPosition();
-  let sootPosition = { ...sootTarget };
-
-  function getSootPathPosition() {
-    const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollRange > 0 ? window.scrollY / scrollRange : 0;
-    return {
-      x: window.innerWidth * (0.8 + Math.sin(progress * Math.PI * 6) * 0.07),
-      y: window.innerHeight * (0.16 + progress * 0.68) + Math.sin(progress * Math.PI * 12) * 14,
-    };
-  }
-
-  function getSootTargetPosition(target) {
-    const bounds = target.getBoundingClientRect();
-    const cursorBounds = sootBall.getBoundingClientRect();
-    return {
-      x: bounds.right - cursorBounds.width,
-      y: bounds.bottom - cursorBounds.height,
-    };
-  }
-
-  function renderSootTrail() {
-    sootFrame = 0;
-    sootPosition.x += (sootTarget.x - sootPosition.x) * 0.16;
-    sootPosition.y += (sootTarget.y - sootPosition.y) * 0.16;
-    const lastPosition = sootHistory[0];
-    if (!lastPosition || Math.hypot(sootPosition.x - lastPosition.x, sootPosition.y - lastPosition.y) >= 5) {
-      sootHistory.unshift({ ...sootPosition });
-      sootHistory.length = Math.min(sootHistory.length, sootParticles.length);
-    }
-
-    sootBall.style.transform = `translate3d(${sootPosition.x}px, ${sootPosition.y}px, 0)`;
-    sootParticles.forEach((particle, index) => {
-      const position = sootHistory[index + 1];
-      particle.style.opacity = position ? String(0.34 - index * 0.032) : "0";
-      if (position) {
-        particle.style.transform = `translate3d(${position.x}px, ${position.y}px, 0) translate(-50%, -50%) scale(${1 - index * 0.055})`;
-      }
-    });
-
-    if (Math.abs(sootTarget.x - sootPosition.x) > 0.5 || Math.abs(sootTarget.y - sootPosition.y) > 0.5) {
-      sootFrame = window.requestAnimationFrame(renderSootTrail);
-    }
-  }
-
-  function restartSootRender() {
-    if (sootFrame) window.cancelAnimationFrame(sootFrame);
-    sootFrame = window.requestAnimationFrame(renderSootTrail);
-  }
-
-  function moveSootWithScroll() {
-    sootTarget = highlightedTarget
-      ? getSootTargetPosition(highlightedTarget)
-      : getSootPathPosition();
-    window.clearTimeout(sootFadeTimeout);
-    sootFadeTimeout = window.setTimeout(() => {
-      sootParticles.forEach((particle) => {
-        particle.style.opacity = "0";
-      });
-    }, 240);
-    if (!sootFrame) sootFrame = window.requestAnimationFrame(renderSootTrail);
-  }
-
-  function moveSootToTarget(target) {
-    const bounds = target.getBoundingClientRect();
-    if (!bounds.width && !bounds.height) return;
-    highlightedTarget = target;
-    window.clearTimeout(sootFadeTimeout);
-    sootTarget = getSootTargetPosition(target);
-    restartSootRender();
-  }
-
-  function restoreSootPath() {
-    highlightedTarget = undefined;
-    sootTarget = getSootPathPosition();
-    window.clearTimeout(sootFadeTimeout);
-    sootFadeTimeout = window.setTimeout(() => {
-      sootParticles.forEach((particle) => {
-        particle.style.opacity = "0";
-      });
-    }, 240);
-    restartSootRender();
-  }
-
-  sootTrail.classList.add("is-active");
-  window.addEventListener("scroll", moveSootWithScroll, { passive: true });
-  document.addEventListener("pointerover", (event) => {
-    if (!(event.target instanceof Element)) return;
-    const target = event.target.closest(hoverTargets);
-    if (target && target !== highlightedTarget) moveSootToTarget(target);
-  });
-  document.addEventListener("pointerout", (event) => {
-    if (!highlightedTarget || !(event.target instanceof Element)) return;
-    if (highlightedTarget.contains(event.target) && !highlightedTarget.contains(event.relatedTarget)) {
-      restoreSootPath();
-    }
-  });
-  window.addEventListener("resize", () => {
-    sootHistory.length = 0;
-    sootTarget = highlightedTarget
-      ? getSootTargetPosition(highlightedTarget)
-      : getSootPathPosition();
-    sootPosition = { ...sootTarget };
-    sootBall.style.transform = `translate3d(${sootPosition.x}px, ${sootPosition.y}px, 0)`;
-    if (!sootFrame) sootFrame = window.requestAnimationFrame(renderSootTrail);
-  });
-  sootBall.style.transform = `translate3d(${sootPosition.x}px, ${sootPosition.y}px, 0)`;
 }
 
 function renderHeroName(count) {
@@ -478,50 +344,28 @@ if (!reduceMotion) {
   helloText.replaceChildren(...helloCharacters);
   const helloBounds = hello.getBoundingClientRect();
   gsap.set(hello, {
-    opacity: 0,
+    opacity: 1,
     scale: 1.8,
-    filter: "blur(8px)",
-    textShadow: "0 0 0 rgba(139, 120, 255, 0)",
+    filter: "blur(0px)",
+    textShadow: "0 0 22px rgba(139, 120, 255, 0.5)",
     x: window.innerWidth / 2 - (helloBounds.left + helloBounds.width / 2),
     y: window.innerHeight / 2 - (helloBounds.top + helloBounds.height / 2),
   });
-  gsap.set(helloCharacters, { autoAlpha: 0, y: 24, rotation: -10, filter: "blur(6px)" });
+  gsap.set(helloCharacters, { autoAlpha: 0 });
   gsap.set(".role", { opacity: 0, filter: "blur(8px)" });
   const trianglePaths = Array.from(document.querySelectorAll(".triangle-background path"));
   gsap.set(trianglePaths, { opacity: 0 });
   gsap.set(".hero-name", { filter: "blur(10px)" });
-  gsap.set(".dynamic-island", {
-    autoAlpha: 0,
-    x: 24,
-    scale: 0.88,
-    filter: "blur(8px)",
-  });
   document.documentElement.classList.add("intro-running", "hello-intro");
   const intro = gsap.timeline();
   intro.eventCallback("onComplete", () => {
     document.documentElement.classList.remove("intro-running", "hello-intro");
   });
-  intro.to(".hello", {
-    opacity: 1,
-    scale: 2,
-    filter: "blur(0px)",
-    textShadow: "0 0 22px rgba(139, 120, 255, 0.5)",
-    duration: 0.32,
-    ease: "back.out(2.4)",
-  });
-  intro.to(".hello", {
-    scale: 1.8,
-    duration: 0.18,
-    ease: "power2.out",
-  });
   intro.to(helloCharacters, {
     autoAlpha: 1,
-    y: 0,
-    rotation: 0,
-    filter: "blur(0px)",
-    duration: 0.55,
+    duration: 0.01,
     stagger: 0.1,
-    ease: "back.out(2.2)",
+    ease: "none",
   });
   intro.to({}, { duration: 0.18 });
   const nameTyping = { characters: 0 };
@@ -539,14 +383,6 @@ if (!reduceMotion) {
     duration: 0.7,
     ease: "power3.inOut",
   });
-  intro.to(".dynamic-island", {
-    autoAlpha: 1,
-    x: 0,
-    scale: 1,
-    filter: "blur(0px)",
-    duration: 0.45,
-    ease: "back.out(1.7)",
-  }, "<");
   intro.to(nameTyping, {
     characters: heroNameText.length,
     duration: 0.75,
@@ -563,9 +399,9 @@ if (!reduceMotion) {
   addSlowingNameBlink(intro, ".hero-name", "<");
   intro.to(".intro-overlay", {
     opacity: 0,
-    duration: 0.25,
+    duration: 0.18,
     ease: "power1.out",
-  });
+  }, "-=0.15");
   trianglePaths.forEach((path, index) => {
     const start = index * 0.1;
     for (let blink = 0; blink < 3; blink += 1) {

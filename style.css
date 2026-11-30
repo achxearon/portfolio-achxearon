@@ -10,8 +10,7 @@
 
 html { scroll-behavior: smooth; scrollbar-gutter: stable; }
 html.intro-running { overflow: hidden; }
-html.hello-intro .dynamic-island,
-html.hello-intro .soot-trail { visibility: hidden; }
+html.hello-intro .dynamic-island { visibility: hidden; }
 
 body {
   position: relative;
@@ -24,58 +23,6 @@ body {
   color: var(--fg);
   line-height: 1.6;
 }
-
-.page-accent-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: 100%;
-  overflow: visible;
-  pointer-events: none;
-  transform: translate3d(0, var(--accent-parallax-y, 0px), 0);
-}
-.page-accent {
-  position: absolute;
-  display: block;
-  left: 0;
-  top: 0;
-  transform: translate(calc(-50% + var(--accent-jitter-x, 0px)), -50%) rotate(var(--accent-rotation, 0deg));
-}
-.page-accent--circle {
-  width: 72px;
-  height: 72px;
-  border: 1px solid rgba(255, 92, 130, 0.7);
-  border-radius: 50%;
-}
-.page-accent--square {
-  width: 64px;
-  height: 64px;
-  border: 1px solid rgba(139, 120, 255, 0.7);
-}
-.page-accent--triangle {
-  width: 0;
-  height: 0;
-  border-right: 38px solid transparent;
-  border-bottom: 66px solid rgba(100, 217, 154, 0.7);
-  border-left: 38px solid transparent;
-}
-.page-accent--cross::before,
-.page-accent--cross::after {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 72px;
-  height: 1px;
-  background: rgba(105, 166, 255, 0.75);
-  content: "";
-}
-.page-accent--cross {
-  width: 72px;
-  height: 72px;
-}
-.page-accent--cross::before { transform: translateY(-50%) rotate(45deg); }
-.page-accent--cross::after { transform: translateY(-50%) rotate(-45deg); }
 
 .triangle-background {
   position: fixed;
@@ -99,46 +46,12 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
   background: #000;
   pointer-events: none;
 }
-.soot-trail {
-  position: fixed;
-  inset: 0;
-  z-index: 3;
-  overflow: hidden;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 140ms ease;
-}
-.soot-trail.is-active {
-  opacity: 1;
-}
-.soot-ball, .soot-particle {
-  position: absolute;
-  left: 0;
-  top: 0;
-  pointer-events: none;
-}
-.soot-ball {
-  width: 0.9rem;
-  height: 1.125rem;
-  overflow: visible;
-  filter: drop-shadow(0 0.15rem 0.22rem rgba(0, 0, 0, 0.55));
-  will-change: transform;
-}
-.soot-particle {
-  width: 0.28rem;
-  height: 0.28rem;
-  border-radius: 50%;
-  background: #242228;
-  box-shadow: 0 0 0.35rem rgba(0, 0, 0, 0.35);
-  transition: opacity 360ms ease;
-  will-change: transform;
-}
 .dynamic-island {
   position: fixed;
   top: 1.25rem;
   right: var(--pad);
   z-index: 5;
-  display: inline-flex;
+  display: none;
   align-items: center;
   gap: 0.85rem;
   padding: 0.65rem 1rem;
@@ -154,6 +67,38 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
   white-space: nowrap;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+}
+.dynamic-island.is-visible {
+  display: inline-flex !important;
+  animation: island-pop-in 360ms cubic-bezier(0.18, 0.9, 0.32, 1.2) both;
+}
+.dynamic-island.is-hiding {
+  display: inline-flex !important;
+  pointer-events: none;
+  animation: island-pop-out 220ms ease-in both;
+}
+@keyframes island-pop-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -0.65rem, 0) scale(0.72);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes island-pop-out {
+  to {
+    opacity: 0;
+    transform: translate3d(0, -0.5rem, 0) scale(0.78);
+    filter: blur(5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dynamic-island.is-visible,
+  .dynamic-island.is-hiding { animation: none; }
 }
 .island-brand, .island-widgets {
   display: inline-flex;
@@ -248,6 +193,18 @@ section { padding: 0 var(--pad); }
 .metric-outline:hover::before {
   transform: scaleX(1);
 }
+.hero-name.metric-outline::before,
+.heading-label.metric-outline::before {
+  border: 0;
+  background: rgba(105, 166, 255, 0.28);
+  clip-path: inset(0 100% 100% 0);
+  transform: none;
+  transition: clip-path 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hero-name.metric-outline:hover::before,
+.heading-label.metric-outline:hover::before {
+  clip-path: inset(0);
+}
 .metric-outline::after {
   position: absolute;
   top: 0;
@@ -304,7 +261,7 @@ section { padding: 0 var(--pad); }
   max-width: 60rem;
 }
 .about h2, .skills h2, .contact h2, .projects-title { font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
-.about p { font-size: clamp(1.1rem, 2vw, 1.6rem); max-width: 40ch; }
+.about p { font-size: clamp(0.95rem, 1.35vw, 1.15rem); max-width: 52ch; }
 
 .skills {
   min-height: auto;
