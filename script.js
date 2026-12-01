@@ -231,13 +231,16 @@ function makeCard(repo) {
   preview.className = "project-preview";
   const image = document.createElement("img");
   const isRoomScheduler = repo.name === "room-scheduler";
+  const isDiscordPresence = repo.name.toLowerCase() === "custom-discord-presence-script";
   const isPortfolio = repo.name.toLowerCase().includes("portfolio");
-  if (isRoomScheduler || isPortfolio) preview.classList.add("wide-banner-preview");
+  if (isRoomScheduler || isDiscordPresence || isPortfolio) preview.classList.add("wide-banner-preview");
   image.src = isRoomScheduler
     ? "assets/room-scheduler-banner.svg"
-    : isPortfolio
-      ? "assets/portfolio-banner.svg"
-      : `https://opengraph.githubassets.com/1/${repo.full_name}`;
+    : isDiscordPresence
+      ? `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/banner.svg`
+      : isPortfolio
+        ? "assets/portfolio-banner.svg"
+        : `https://opengraph.githubassets.com/1/${repo.full_name}`;
   image.alt = `${repo.name} project preview`;
   image.loading = "lazy";
   image.addEventListener("error", () => {
@@ -309,7 +312,14 @@ track.addEventListener("focusout", (event) => {
 fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=30`)
   .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
   .then((repos) => {
-    const list = repos.filter((r) => !r.fork && r.name !== GITHUB_USER).slice(0, 8);
+    const list = repos.filter((r) => !r.fork && r.name !== GITHUB_USER);
+    const discordPresenceIndex = list.findIndex(
+      (repo) => repo.name.toLowerCase() === "custom-discord-presence-script",
+    );
+    if (discordPresenceIndex !== -1) {
+      list.unshift(list.splice(discordPresenceIndex, 1)[0]);
+    }
+    list.splice(8);
     if (!list.length) return;
     track.replaceChildren(...list.map(makeCard), comingSoonCard);
     prepareHeadingTyping(track);
