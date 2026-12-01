@@ -36,6 +36,12 @@ body {
 html.topo-background-loaded .topo-background {
   background-image: url("assets/topo-bg-4000.webp");
   opacity: 1;
+  animation: topo-bg-blink 300ms steps(1, end) both;
+}
+
+@keyframes topo-bg-blink {
+  0%, 20%, 40%, 60%, 80% { opacity: 0; }
+  10%, 30%, 50%, 70%, 90%, 100% { opacity: 1; }
 }
 
 a { color: inherit; }
@@ -53,7 +59,7 @@ a:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
   justify-content: space-between;
   padding-inline: var(--pad);
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(8, 8, 10, 0.88);
+  background: #08080a;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transform: translateY(-100%);
@@ -136,6 +142,10 @@ section { padding: 0 var(--pad); }
 .hello-im { display: inline; }
 .hello-character { display: inline-block; }
 .hero-title {
+  display: inline-block;
+  width: fit-content;
+  padding: 0.06em 0.12em;
+  background: #08080a;
   font-size: clamp(1.75rem, 10.5vw, 9rem);
   font-weight: 700;
   line-height: 1.05;
@@ -256,7 +266,27 @@ section { padding: 0 var(--pad); }
   color: var(--fg);
 }
 
-.projects { padding-top: 3vh; padding-bottom: 3vh; overflow: hidden; }
+.projects {
+  position: relative;
+  isolation: isolate;
+  padding-top: 3vh;
+  padding-bottom: 3vh;
+  overflow: hidden;
+}
+.projects::before {
+  position: absolute;
+  inset: -12vh 0;
+  z-index: -1;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #08080a 12vh,
+    #08080a calc(100% - 12vh),
+    transparent
+  );
+  content: "";
+  pointer-events: none;
+}
 .projects-title { margin-bottom: 1rem; text-align: center; }
 .track { display: flex; flex-direction: row; gap: 1.5rem; width: max-content; }
 .card {
@@ -367,6 +397,7 @@ section { padding: 0 var(--pad); }
   html { scroll-behavior: auto; }
   .name-cursor { animation: none; }
   .topo-background { transition: none; }
+  html.topo-background-loaded .topo-background { animation: none; }
   .site-header { transition: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
