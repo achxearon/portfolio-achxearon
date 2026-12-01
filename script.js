@@ -1,6 +1,5 @@
 gsap.registerPlugin(ScrollTrigger);
 
-const GITHUB_USER = "achxearon"; // change to your GitHub username
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const heroName = document.querySelector(".hero-name");
 const heroNameText = "</achxearon>";
@@ -18,83 +17,6 @@ function enableMetricOutline(element, label) {
   metricResizeObserver.observe(element);
 }
 enableMetricOutline(heroName, "user");
-const hello = document.querySelector(".hello");
-const helloText = document.querySelector(".hello-text");
-const helloIm = document.querySelector(".hello-im");
-
-const islandTimes = document.querySelectorAll(".island-time");
-const islandDates = document.querySelectorAll(".island-date");
-const localTimeFormatter = new Intl.DateTimeFormat(undefined, {
-  hour: "2-digit",
-  minute: "2-digit",
-});
-const localDateFormatter = new Intl.DateTimeFormat(undefined, {
-  weekday: "short",
-  month: "short",
-  day: "numeric",
-});
-function updateIslandClock() {
-  const now = new Date();
-  const localDate = [
-    now.getFullYear(),
-    String(now.getMonth() + 1).padStart(2, "0"),
-    String(now.getDate()).padStart(2, "0"),
-  ].join("-");
-  islandTimes.forEach((time) => {
-    time.dateTime = now.toISOString();
-    time.textContent = localTimeFormatter.format(now);
-  });
-  islandDates.forEach((date) => {
-    date.dateTime = localDate;
-    date.textContent = localDateFormatter.format(now);
-  });
-}
-updateIslandClock();
-window.setInterval(updateIslandClock, 60_000);
-
-const dynamicIsland = document.querySelector(".dynamic-island");
-const aboutSection = document.querySelector(".about");
-let islandHideTimeout;
-
-function updateIslandVisibility() {
-  if (!dynamicIsland || !aboutSection) return;
-  const shouldShow = aboutSection.getBoundingClientRect().bottom <= 96;
-
-  if (shouldShow) {
-    window.clearTimeout(islandHideTimeout);
-    dynamicIsland.classList.remove("is-hiding");
-    dynamicIsland.classList.add("is-visible");
-    dynamicIsland.style.pointerEvents = "auto";
-  } else if (dynamicIsland.classList.contains("is-visible")) {
-    dynamicIsland.classList.remove("is-visible");
-    dynamicIsland.style.pointerEvents = "none";
-    if (reduceMotion) {
-      dynamicIsland.classList.remove("is-hiding");
-    } else {
-      dynamicIsland.classList.add("is-hiding");
-      islandHideTimeout = window.setTimeout(() => {
-        if (dynamicIsland.classList.contains("is-visible")) return;
-        dynamicIsland.classList.remove("is-hiding");
-      }, 240);
-    }
-  }
-}
-
-window.addEventListener("scroll", updateIslandVisibility, { passive: true });
-window.addEventListener("resize", updateIslandVisibility);
-updateIslandVisibility();
-
-if (!reduceMotion) {
-  const updateTriangleParallax = () => {
-    const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollRange > 0 ? window.scrollY / scrollRange : 0;
-    const offset = -progress * window.innerHeight * 0.18;
-    document.documentElement.style.setProperty("--triangle-parallax-y", `${offset}px`);
-  };
-  window.addEventListener("scroll", updateTriangleParallax, { passive: true });
-  window.addEventListener("resize", updateTriangleParallax);
-  updateTriangleParallax();
-}
 
 function renderHeroName(count) {
   const fragment = document.createDocumentFragment();
@@ -108,6 +30,46 @@ function renderHeroName(count) {
 }
 
 renderHeroName(reduceMotion ? heroNameText.length : 0);
+
+const siteHeader = document.querySelector(".site-header");
+function updateHeaderVisibility() {
+  siteHeader.classList.toggle("is-visible", window.scrollY > 24);
+}
+window.addEventListener("scroll", updateHeaderVisibility, { passive: true });
+updateHeaderVisibility();
+
+if (!reduceMotion) {
+  let scrollY = window.scrollY;
+  let pointerX = 0;
+  let pointerY = 0;
+  let frameId = 0;
+
+  function renderTopoParallax() {
+    const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollRange > 0 ? scrollY / scrollRange : 0;
+    const scrollOffset = -progress * 48;
+    document.documentElement.style.setProperty("--topo-x", `${pointerX * 14}px`);
+    document.documentElement.style.setProperty("--topo-y", `${scrollOffset + pointerY * 10}px`);
+    frameId = 0;
+  }
+
+  function requestTopoRender() {
+    if (!frameId) frameId = window.requestAnimationFrame(renderTopoParallax);
+  }
+
+  window.addEventListener("scroll", () => {
+    scrollY = window.scrollY;
+    requestTopoRender();
+  }, { passive: true });
+  window.addEventListener("pointermove", (event) => {
+    pointerX = event.clientX / window.innerWidth - 0.5;
+    pointerY = event.clientY / window.innerHeight - 0.5;
+    requestTopoRender();
+  }, { passive: true });
+  window.addEventListener("resize", requestTopoRender);
+  requestTopoRender();
+
+}
 
 function prepareHeadingTyping(root) {
   root.querySelectorAll("h2, .card h3").forEach((heading) => {
@@ -170,38 +132,12 @@ function animateScrollReveal(targets, trigger, stagger = 0.08) {
   });
 }
 
-function addRapidBlink(timeline, targets, position, duration = 0.055, ease = "none") {
-  return timeline.to(targets, {
-    autoAlpha: 0,
-    duration,
-    repeat: 5,
-    yoyo: true,
-    ease,
-  }, position);
-}
-
-function addSlowingNameBlink(timeline, targets, position) {
-  const blink = gsap.timeline();
-  const intervals = [0.05, 0.07, 0.09, 0.12, 0.16, 0.21, 0.3];
-  let elapsed = 0;
-
-  intervals.forEach((interval) => {
-    blink.set(targets, { autoAlpha: 0 }, elapsed);
-    blink.set(targets, { autoAlpha: 1 }, elapsed + interval / 2);
-    elapsed += interval;
-  });
-  blink.set(targets, { autoAlpha: 1 }, elapsed);
-
-  return timeline.add(blink, position);
-}
-
 prepareHeadingTyping(document);
 let projectReveal;
 animateScrollReveal(gsap.utils.toArray(".skill-list li"), ".skills", 0.07);
 animateScrollReveal(gsap.utils.toArray(".contact > p"), ".contact");
 projectReveal = animateScrollReveal(Array.from(document.querySelectorAll(".track .card")), ".projects", 0.12);
 
-/* ---------- Typed about text (scroll-driven) ---------- */
 const typedEl = document.querySelector(".about p");
 const fullText = typedEl.textContent.trim();
 typedEl.setAttribute("aria-label", fullText);
@@ -219,11 +155,11 @@ const renderTyped = (n) => {
 renderTyped(reduceMotion ? fullText.length : 0);
 if (!reduceMotion) typedSpan.style.filter = "blur(6px)";
 
-/* ---------- GitHub projects ---------- */
 const track = document.querySelector(".track");
 const comingSoonCard = track.querySelector(".coming-soon-card");
+const GITHUB_USER = "achxearon";
 
-function makeCard(repo) {
+function makeProjectCard(repo) {
   const card = document.createElement("article");
   card.className = "card";
 
@@ -233,7 +169,9 @@ function makeCard(repo) {
   const isRoomScheduler = repo.name === "room-scheduler";
   const isDiscordPresence = repo.name.toLowerCase() === "custom-discord-presence-script";
   const isPortfolio = repo.name.toLowerCase().includes("portfolio");
-  if (isRoomScheduler || isDiscordPresence || isPortfolio) preview.classList.add("wide-banner-preview");
+  if (isRoomScheduler || isDiscordPresence || isPortfolio) {
+    preview.classList.add("wide-banner-preview");
+  }
   image.src = isRoomScheduler
     ? "assets/room-scheduler-banner.svg"
     : isDiscordPresence
@@ -248,30 +186,28 @@ function makeCard(repo) {
   }, { once: true });
   preview.append(image);
 
-  const h3 = document.createElement("h3");
-  h3.textContent = repo.name;
-
-  const p = document.createElement("p");
-  p.textContent = repo.description || "No description provided.";
-
+  const heading = document.createElement("h3");
+  heading.textContent = repo.name;
+  const description = document.createElement("p");
+  description.textContent = repo.description || "No description provided.";
   const meta = document.createElement("span");
   meta.className = "meta";
   meta.textContent = [repo.language, repo.stargazers_count ? `★ ${repo.stargazers_count}` : null]
     .filter(Boolean).join("  |  ");
 
-  const a = document.createElement("a");
-  a.href = repo.html_url;
-  a.target = "_blank";
-  a.rel = "noopener";
-  a.textContent = "View on GitHub";
-
-  card.append(preview, h3, p, meta, a);
+  const link = document.createElement("a");
+  link.href = repo.html_url;
+  link.target = "_blank";
+  link.rel = "noopener";
+  link.textContent = "View on GitHub";
+  card.append(preview, heading, description, meta, link);
   return card;
 }
 
 let projectLoop;
 let projectLoopResizeTimeout;
 let projectLoopCards = Array.from(track.children);
+
 function setupProjectLoop() {
   projectLoop?.kill();
   track.querySelectorAll(".project-card-clone").forEach((card) => card.remove());
@@ -310,18 +246,19 @@ track.addEventListener("focusout", (event) => {
 });
 
 fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=30`)
-  .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+  .then((response) => {
+    if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+    return response.json();
+  })
   .then((repos) => {
-    const list = repos.filter((r) => !r.fork && r.name !== GITHUB_USER);
-    const discordPresenceIndex = list.findIndex(
+    const projects = repos.filter((repo) => !repo.fork && repo.name !== GITHUB_USER);
+    const featuredIndex = projects.findIndex(
       (repo) => repo.name.toLowerCase() === "custom-discord-presence-script",
     );
-    if (discordPresenceIndex !== -1) {
-      list.unshift(list.splice(discordPresenceIndex, 1)[0]);
-    }
-    list.splice(8);
-    if (!list.length) return;
-    track.replaceChildren(...list.map(makeCard), comingSoonCard);
+    if (featuredIndex !== -1) projects.unshift(projects.splice(featuredIndex, 1)[0]);
+    projects.splice(8);
+    if (!projects.length) return;
+    track.replaceChildren(...projects.map(makeProjectCard), comingSoonCard);
     prepareHeadingTyping(track);
     projectLoopCards = Array.from(track.children);
     setupProjectLoop();
@@ -332,7 +269,9 @@ fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=3
       projectReveal = animateScrollReveal(projectLoopCards, ".projects", 0.12);
     }
   })
-  .catch(() => { /* keep placeholder cards */ });
+  .catch((error) => {
+    console.error("Could not load GitHub projects.", error);
+  });
 
 window.addEventListener("resize", () => {
   if (reduceMotion || !projectLoopCards.length) return;
@@ -343,99 +282,22 @@ window.addEventListener("resize", () => {
 if (!reduceMotion) {
   animateHeadingTyping(document);
 
-  /* ---------- Intro: center the greeting, then reveal the name ---------- */
-  const helloMessage = helloText.textContent;
-  const helloCharacters = Array.from(helloMessage, (character) => {
-    const span = document.createElement("span");
-    span.className = "hello-character";
-    span.textContent = character;
-    return span;
-  });
-  helloText.replaceChildren(...helloCharacters);
-  const helloBounds = hello.getBoundingClientRect();
-  gsap.set(hello, {
-    opacity: 1,
-    scale: 1.8,
-    filter: "blur(0px)",
-    textShadow: "0 0 22px rgba(139, 120, 255, 0.5)",
-    x: window.innerWidth / 2 - (helloBounds.left + helloBounds.width / 2),
-    y: window.innerHeight / 2 - (helloBounds.top + helloBounds.height / 2),
-  });
-  gsap.set(helloCharacters, { autoAlpha: 0 });
-  gsap.set(".role", { opacity: 0, filter: "blur(8px)" });
-  const trianglePaths = Array.from(document.querySelectorAll(".triangle-background path"));
-  gsap.set(trianglePaths, { opacity: 0 });
-  gsap.set(".hero-name", { filter: "blur(10px)" });
-  document.documentElement.classList.add("intro-running", "hello-intro");
-  const intro = gsap.timeline();
-  intro.eventCallback("onComplete", () => {
-    document.documentElement.classList.remove("intro-running", "hello-intro");
-  });
-  intro.to(helloCharacters, {
-    autoAlpha: 1,
-    duration: 0.01,
-    stagger: 0.1,
-    ease: "none",
-  });
-  intro.to({}, { duration: 0.18 });
   const nameTyping = { characters: 0 };
-  intro.set(".name-cursor", { visibility: "visible" });
-  intro.call(() => {
-    document.documentElement.classList.remove("hello-intro");
-    nameTyping.characters = 1;
-    renderHeroName(1);
-  });
-  intro.to(".hello", {
-    x: 0,
-    y: 0,
-    scale: 1,
-    textShadow: "0 0 0 rgba(139, 120, 255, 0)",
-    duration: 0.7,
-    ease: "power3.inOut",
-  });
-  intro.to(nameTyping, {
+  const nameIntro = gsap.timeline();
+  nameIntro.to(nameTyping, {
     characters: heroNameText.length,
     duration: 0.75,
     ease: "none",
-    onUpdate: () => {
-      renderHeroName(Math.round(nameTyping.characters));
-    },
-  }, "<0.18");
-  intro.to(".hero-name", {
-    filter: "blur(0px)",
-    duration: 0.75,
-    ease: "power1.out",
+    onUpdate: () => renderHeroName(Math.round(nameTyping.characters)),
+  });
+  nameIntro.to(heroName, {
+    autoAlpha: 0,
+    duration: 0.06,
+    ease: "none",
+    repeat: 9,
+    yoyo: true,
   }, "<");
-  addSlowingNameBlink(intro, ".hero-name", "<");
-  intro.to(".intro-overlay", {
-    opacity: 0,
-    duration: 0.18,
-    ease: "power1.out",
-  }, "-=0.15");
-  trianglePaths.forEach((path, index) => {
-    const start = index * 0.1;
-    for (let blink = 0; blink < 3; blink += 1) {
-      intro.set(path, { opacity: 1 }, start + blink * 0.12);
-      intro.set(path, { opacity: 0 }, start + blink * 0.12 + 0.06);
-    }
-    intro.set(path, { opacity: 1 }, start + 0.36);
-  });
-  intro.set(helloIm, { display: "inline", opacity: 0, filter: "blur(6px)" });
-  intro.to(helloIm, {
-    opacity: 1,
-    filter: "blur(0px)",
-    duration: 0.18,
-    ease: "power1.out",
-  });
-  intro.to(".role", {
-    opacity: 1,
-    filter: "blur(0px)",
-    duration: 0.25,
-    ease: "power2.out",
-  }, "-=0.1");
-  addRapidBlink(intro, ".role", ">", 0.055, "steps(1)");
 
-  /* ---------- Hero parallax out (on .hero-copy so it never touches the intro) ---------- */
   gsap.fromTo(".hero-title", { yPercent: 0 }, {
     yPercent: -35,
     ease: "none",
@@ -449,7 +311,6 @@ if (!reduceMotion) {
     scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
   });
 
-  /* ---------- About: types in fast, tied to scroll, no pin ---------- */
   const typing = { n: 0 };
   gsap.to(typing, {
     n: fullText.length,
@@ -465,5 +326,4 @@ if (!reduceMotion) {
       scrub: 0.3,
     },
   });
-
 }

@@ -8,37 +8,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=28">
+  <script>window.setTimeout(() => document.documentElement.classList.add("topo-background-loaded"), 1000);</script>
 </head>
 <body>
-  <svg class="triangle-background" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="#c6c6ce" stroke-opacity=".72" stroke-width="1.25" stroke-linejoin="miter">
-      <path d="M40 80 320 430 460 40Z"/>
-      <path d="M70 810 370 500 590 870Z"/>
-      <path d="m1000 180 370-160-70 500Z"/>
-      <path d="m840 800 530-270 20 340Z"/>
-      <path d="m640 530 165-150 30 285Z"/>
-    </g>
-  </svg>
-  <div class="intro-overlay" aria-hidden="true"></div>
-  <a class="dynamic-island" href="#home" aria-label="Back to the top">
-    <span class="island-brand">
-      <span class="island-indicator" aria-hidden="true"></span>
-      <span>achxearon</span>
-      <span class="island-divider" aria-hidden="true"></span>
-      <span class="island-detail">BIT CT2B</span>
-    </span>
-    <span class="island-widgets" aria-label="Local time and date">
-      <time class="island-time" aria-label="Local time">--:--</time>
-      <span class="island-widget-divider" aria-hidden="true"></span>
-      <time class="island-date" aria-label="Local date">---</time>
-      <span class="island-widget-divider" aria-hidden="true"></span>
-      <span class="island-status">
-        <span class="island-status-indicator" aria-hidden="true"></span>
-        Site live
-      </span>
-    </span>
-  </a>
+  <div class="topo-background" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="site-wordmark" href="#home">achxearon<span>.</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
   <main>
     <section class="hero" id="home">
       <div class="hero-copy">
@@ -94,7 +77,9 @@
     </section>
 
     <section class="contact" id="contact">
-      <h2>contact me</h2>
+      <div class="contact-heading">
+        <h2>contact me</h2>
+      </div>
       <p class="discord-contact">
         <a class="social-link" href="https://discord.com/users/1019571708849561610" target="_blank" rel="noopener" aria-label="Open Discord profile" title="Discord">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.2a18.7 18.7 0 0 0-4.6-1.4l-.6 1.2a17.2 17.2 0 0 0-4.8 0L9 3.8a18.7 18.7 0 0 0-4.6 1.4C1.5 9.5.7 13.7 1.1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 10.8 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-3.3-12.6ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
@@ -106,12 +91,15 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 3.6 18.5 20c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.2L5.2 13.2.1 11.6c-1.1-.4-1.1-1.1.2-1.6L20.2 2.4c.9-.3 1.8.2 1.6 1.2Z"/></svg>
         </a>
       </p>
-      <p>Email me at <a class="mail" href="mailto:achxearon@gmail.com">achxearon@gmail.com</a></p>
+      <div class="contact-email-row">
+        <p>Email me at <a class="mail" href="mailto:achxearon@gmail.com">achxearon@gmail.com</a></p>
+        <img class="contact-icons" src="assets/icons.png" alt="Monochrome flask, vortex, radiation, and arrow icons" width="888" height="240">
+      </div>
     </section>
   </main>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=28"></script>
 </body>
 </html>
