@@ -213,7 +213,7 @@ function setupProjectLoop() {
   track.querySelectorAll(".project-card-clone").forEach((card) => card.remove());
   gsap.set(track, { x: 0 });
 
-  if (reduceMotion || projectLoopCards.length < 2) return;
+  if (reduceMotion || window.matchMedia("(max-width: 640px)").matches || projectLoopCards.length < 2) return;
 
   const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
   const loopDistance = projectLoopCards.reduce((distance, card) => distance + card.offsetWidth + gap, 0);
