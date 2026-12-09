@@ -1,329 +1,346 @@
-gsap.registerPlugin(ScrollTrigger);
+/* Progressive enhancement: content is visible by default and only
+   animated when this file runs. */
+window.__achxPortfolioReady = true;
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const heroName = document.querySelector(".hero-name");
-const heroNameText = "</achxearon>";
-function updateElementMetrics(element) {
-  const { width, height } = element.getBoundingClientRect();
-  element.dataset.metrics = `${element.dataset.metricLabel} ${Math.round(width)} × ${Math.round(height)} px`;
-}
-const metricResizeObserver = new ResizeObserver((entries) => {
-  entries.forEach(({ target }) => updateElementMetrics(target));
-});
-function enableMetricOutline(element, label) {
-  element.classList.add("metric-outline");
-  element.dataset.metricLabel = label;
-  element.addEventListener("pointerenter", () => updateElementMetrics(element));
-  metricResizeObserver.observe(element);
-}
-enableMetricOutline(heroName, "user");
+const revealElements = document.querySelectorAll(".reveal");
 
-function renderHeroName(count) {
-  const fragment = document.createDocumentFragment();
-  Array.from(heroNameText.slice(0, count)).forEach((character) => {
-    const letter = document.createElement("span");
-    letter.className = "name-character";
-    letter.textContent = character;
-    fragment.append(letter);
+/* Run a short console boot sequence on every page load, unless motion is reduced. */
+const introSequence = document.querySelector("[data-intro-sequence]");
+
+if (introSequence) {
+  const bootMessages = [
+    "Calibrating pixels",
+    "Checking the display",
+    "Warming up the cursor",
+    "Counting the sections",
+    "Locating the any key",
+    "Tuning the contrast"
+  ];
+  const bootChoices = [...bootMessages];
+  introSequence.querySelectorAll("[data-boot-message]").forEach((message) => {
+    const index = Math.floor(Math.random() * bootChoices.length);
+    message.textContent = bootChoices.splice(index, 1)[0];
   });
-  heroName.replaceChildren(fragment);
-}
 
-renderHeroName(reduceMotion ? heroNameText.length : 0);
-
-const siteHeader = document.querySelector(".site-header");
-function updateHeaderVisibility() {
-  siteHeader.classList.toggle("is-visible", window.scrollY > 24);
-}
-window.addEventListener("scroll", updateHeaderVisibility, { passive: true });
-updateHeaderVisibility();
-
-if (!reduceMotion) {
-  let scrollY = window.scrollY;
-  let pointerX = 0;
-  let pointerY = 0;
-  let frameId = 0;
-
-  function renderTopoParallax() {
-    const scrollRange = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollRange > 0 ? scrollY / scrollRange : 0;
-    const scrollOffset = -progress * 48;
-    document.documentElement.style.setProperty("--topo-x", `${pointerX * 14}px`);
-    document.documentElement.style.setProperty("--topo-y", `${scrollOffset + pointerY * 10}px`);
-    frameId = 0;
+  window.history.scrollRestoration = "manual";
+  if (window.location.hash) {
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
   }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
 
-  function requestTopoRender() {
-    if (!frameId) frameId = window.requestAnimationFrame(renderTopoParallax);
-  }
+  if (reduceMotion) {
+    introSequence.hidden = true;
+  } else {
+    introSequence.hidden = false;
 
-  window.addEventListener("scroll", () => {
-    scrollY = window.scrollY;
-    requestTopoRender();
-  }, { passive: true });
-  window.addEventListener("pointermove", (event) => {
-    pointerX = event.clientX / window.innerWidth - 0.5;
-    pointerY = event.clientY / window.innerHeight - 0.5;
-    requestTopoRender();
-  }, { passive: true });
-  window.addEventListener("resize", requestTopoRender);
-  requestTopoRender();
+    window.requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      introSequence.classList.add("is-visible", "is-playing");
 
-}
-
-function prepareHeadingTyping(root) {
-  root.querySelectorAll("h2, .card h3").forEach((heading) => {
-    if (heading.dataset.typingReady) return;
-    const text = heading.textContent.trim();
-    heading.setAttribute("aria-label", text);
-    heading.textContent = "";
-    const label = document.createElement("span");
-    label.className = "heading-label";
-    enableMetricOutline(label, `h${heading.tagName.slice(1)}`);
-    Array.from(text).forEach((character) => {
-      const span = document.createElement("span");
-      span.className = "heading-character";
-      span.setAttribute("aria-hidden", "true");
-      span.textContent = character === " " ? "\u00a0" : character;
-      label.append(span);
+      window.setTimeout(() => {
+        introSequence.classList.add("is-exiting");
+        window.setTimeout(() => {
+          introSequence.hidden = true;
+        }, 300);
+      }, 1800);
     });
-    heading.append(label);
-    heading.dataset.typingReady = "true";
-  });
-}
-
-function animateHeadingTyping(root) {
-  root.querySelectorAll("[data-typing-ready]").forEach((heading) => {
-    const characters = heading.querySelectorAll(".heading-character");
-    gsap.set(characters, { autoAlpha: 0, filter: "blur(5px)" });
-    gsap.to(characters, {
-      autoAlpha: 1,
-      filter: "blur(0px)",
-      duration: 0.08,
-      stagger: 0.045,
-      scrollTrigger: {
-        trigger: heading,
-        start: "top 85%",
-        toggleActions: "play none none reverse",
-      },
-    });
-  });
-}
-
-function animateScrollReveal(targets, trigger, stagger = 0.08) {
-  if (reduceMotion || !targets.length) return null;
-
-  return gsap.fromTo(targets, {
-    autoAlpha: 0,
-    y: 24,
-    filter: "blur(8px)",
-  }, {
-    autoAlpha: 1,
-    y: 0,
-    filter: "blur(0px)",
-    duration: 0.65,
-    stagger,
-    ease: "power3.out",
-    scrollTrigger: {
-      trigger,
-      start: "top 88%",
-      toggleActions: "play none none reverse",
-    },
-  });
-}
-
-prepareHeadingTyping(document);
-let projectReveal;
-animateScrollReveal(gsap.utils.toArray(".skill-list li"), ".skills", 0.07);
-animateScrollReveal(gsap.utils.toArray(".contact > p"), ".contact");
-projectReveal = animateScrollReveal(Array.from(document.querySelectorAll(".track .card")), ".projects", 0.12);
-
-const typedEl = document.querySelector(".about p");
-const fullText = typedEl.textContent.trim();
-typedEl.setAttribute("aria-label", fullText);
-const typedSpan = document.createElement("span");
-const restSpan = document.createElement("span");
-typedSpan.className = "typed";
-restSpan.className = "rest";
-restSpan.setAttribute("aria-hidden", "true");
-typedEl.textContent = "";
-typedEl.append(typedSpan, restSpan);
-const renderTyped = (n) => {
-  typedSpan.textContent = fullText.slice(0, n);
-  restSpan.textContent = fullText.slice(n);
-};
-renderTyped(reduceMotion ? fullText.length : 0);
-if (!reduceMotion) typedSpan.style.filter = "blur(6px)";
-
-const track = document.querySelector(".track");
-const comingSoonCard = track.querySelector(".coming-soon-card");
-const GITHUB_USER = "achxearon";
-
-function makeProjectCard(repo) {
-  const card = document.createElement("article");
-  card.className = "card";
-
-  const preview = document.createElement("div");
-  preview.className = "project-preview";
-  const image = document.createElement("img");
-  const isRoomScheduler = repo.name === "room-scheduler";
-  const isDiscordPresence = repo.name.toLowerCase() === "custom-discord-presence-script";
-  const isPortfolio = repo.name.toLowerCase().includes("portfolio");
-  if (isRoomScheduler || isDiscordPresence || isPortfolio) {
-    preview.classList.add("wide-banner-preview");
   }
-  image.src = isRoomScheduler
-    ? "assets/room-scheduler-banner.svg"
-    : isDiscordPresence
-      ? `https://raw.githubusercontent.com/${repo.full_name}/${repo.default_branch}/banner.svg`
-      : isPortfolio
-        ? "assets/portfolio-banner.svg"
-        : `https://opengraph.githubassets.com/1/${repo.full_name}`;
-  image.alt = `${repo.name} project preview`;
-  image.loading = "lazy";
-  image.addEventListener("error", () => {
-    image.hidden = true;
-  }, { once: true });
-  preview.append(image);
-
-  const heading = document.createElement("h3");
-  heading.textContent = repo.name;
-  const description = document.createElement("p");
-  description.textContent = repo.description || "No description provided.";
-  const meta = document.createElement("span");
-  meta.className = "meta";
-  meta.textContent = [repo.language, repo.stargazers_count ? `★ ${repo.stargazers_count}` : null]
-    .filter(Boolean).join("  |  ");
-
-  const link = document.createElement("a");
-  link.href = repo.html_url;
-  link.target = "_blank";
-  link.rel = "noopener";
-  link.textContent = "View on GitHub";
-  card.append(preview, heading, description, meta, link);
-  return card;
 }
 
-let projectLoop;
-let projectLoopResizeTimeout;
-let projectLoopCards = Array.from(track.children);
+/* Show the hovered title's live dimensions, like a small inspect overlay. */
+const measuredHeadings = document.querySelectorAll(
+  ".hero h1 .typed-text, .section-head h2, .contact-panel h2"
+);
 
-function setupProjectLoop() {
-  projectLoop?.kill();
-  track.querySelectorAll(".project-card-clone").forEach((card) => card.remove());
-  gsap.set(track, { x: 0 });
-
-  if (reduceMotion || window.matchMedia("(max-width: 640px)").matches || projectLoopCards.length < 2) return;
-
-  const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0;
-  const loopDistance = projectLoopCards.reduce((distance, card) => distance + card.offsetWidth + gap, 0);
-  let cloneIndex = 0;
-  while (track.scrollWidth < window.innerWidth + loopDistance) {
-    const clone = projectLoopCards[cloneIndex % projectLoopCards.length].cloneNode(true);
-    clone.classList.add("project-card-clone");
-    clone.setAttribute("aria-hidden", "true");
-    clone.querySelectorAll("a, button, input, select, textarea, [tabindex]").forEach((element) => {
-      element.setAttribute("tabindex", "-1");
-    });
-    track.append(clone);
-    cloneIndex += 1;
-  }
-
-  projectLoop = gsap.to(track, {
-    x: -loopDistance,
-    duration: loopDistance / 36,
-    ease: "none",
-    repeat: -1,
+measuredHeadings.forEach((heading) => {
+  heading.addEventListener("pointerenter", () => {
+    const { width, height } = heading.getBoundingClientRect();
+    const label = heading.matches(".hero h1 .typed-text")
+      ? "span.typed-text"
+      : heading.tagName.toLowerCase();
+    heading.dataset.hoverLabel = `${label} ${Math.round(width)} × ${Math.round(height)}`;
   });
-}
-
-setupProjectLoop();
-track.addEventListener("pointerenter", () => projectLoop?.pause());
-track.addEventListener("pointerleave", () => projectLoop?.play());
-track.addEventListener("focusin", () => projectLoop?.pause());
-track.addEventListener("focusout", (event) => {
-  if (!track.contains(event.relatedTarget)) projectLoop?.play();
 });
 
-fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=30`)
-  .then((response) => {
-    if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
-    return response.json();
-  })
-  .then((repos) => {
-    const projects = repos.filter((repo) => !repo.fork && repo.name !== GITHUB_USER);
-    const featuredIndex = projects.findIndex(
-      (repo) => repo.name.toLowerCase() === "custom-discord-presence-script",
-    );
-    if (featuredIndex !== -1) projects.unshift(projects.splice(featuredIndex, 1)[0]);
-    projects.splice(8);
-    if (!projects.length) return;
-    track.replaceChildren(...projects.map(makeProjectCard), comingSoonCard);
-    prepareHeadingTyping(track);
-    projectLoopCards = Array.from(track.children);
-    setupProjectLoop();
-    if (!reduceMotion) {
-      animateHeadingTyping(track);
-      projectReveal?.scrollTrigger?.kill();
-      projectReveal?.kill();
-      projectReveal = animateScrollReveal(projectLoopCards, ".projects", 0.12);
+/* Type the hero name once, leaving a blinking caret behind. */
+const typedName = document.querySelector(".typed-text");
+if (typedName) {
+  const fullName = typedName.dataset.text || typedName.textContent;
+  typedName.classList.add("is-typed");
+
+  if (!reduceMotion) {
+    let typedIndex = 0;
+    typedName.textContent = "";
+
+    const typeNext = () => {
+      typedIndex += 1;
+      typedName.textContent = fullName.slice(0, typedIndex);
+      if (typedIndex < fullName.length) {
+        window.setTimeout(typeNext, 85);
+      }
+    };
+
+    window.setTimeout(typeNext, 350);
+  }
+}
+
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  revealElements.forEach((element) => element.classList.add("is-visible"));
+} else {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("is-visible", entry.isIntersecting);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+  revealElements.forEach((element) => revealObserver.observe(element));
+}
+
+/* Highlight the navigation link for the section in view. */
+const navLinks = Array.from(document.querySelectorAll('.site-nav a[href^="#"]'));
+const navSections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+if ("IntersectionObserver" in window && navSections.length) {
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach((link) => {
+        if (link.getAttribute("href") === `#${entry.target.id}`) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+
+  navSections.forEach((section) => spyObserver.observe(section));
+}
+
+/* Drift the topographic backdrop slowly as the page scrolls. */
+const topoBackground = document.querySelector(".topo-background");
+
+if (topoBackground && !reduceMotion) {
+  let parallaxFrame = 0;
+
+  const updateParallax = () => {
+    parallaxFrame = 0;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+    const shift = -progress * window.innerHeight * 0.09;
+    topoBackground.style.setProperty("--parallax", `${shift.toFixed(1)}px`);
+  };
+
+  const requestParallax = () => {
+    if (!parallaxFrame) parallaxFrame = window.requestAnimationFrame(updateParallax);
+  };
+
+  window.addEventListener("scroll", requestParallax, { passive: true });
+  window.addEventListener("resize", requestParallax);
+  updateParallax();
+}
+
+/* Live GitHub contribution calendar, cached briefly. */
+const calendarRoot = document.querySelector("[data-github-calendar]");
+
+if (calendarRoot) {
+  const calendarGrid = calendarRoot.querySelector("[data-calendar-grid]");
+  const calendarMonths = calendarRoot.querySelector("[data-calendar-months]");
+  const calendarScroll = calendarRoot.querySelector(".calendar-scroll");
+  const calendarLabel = calendarRoot.querySelector("[data-calendar-label]");
+  const calendarUpdated = calendarRoot.querySelector("[data-calendar-updated]");
+  const calendarTotal = calendarRoot.querySelector("[data-calendar-total]");
+  const calendarFallback = calendarRoot.querySelector("[data-calendar-fallback]");
+  const user = calendarRoot.dataset.user || "achxearon";
+  const cacheKey = `gh-calendar:v1:${user}`;
+  const cacheTtl = 10 * 60 * 1000;
+  const monthName = (date) => date.toLocaleDateString(undefined, { month: "short" });
+  const formatDate = (iso) => new Date(`${iso}T00:00:00`).toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
+    year: "numeric"
+  });
+
+  const relativeTime = (iso) => {
+    const then = new Date(iso).getTime();
+    if (!Number.isFinite(then)) return "";
+    const seconds = Math.round((Date.now() - then) / 1000);
+    if (seconds < 45) return "just now";
+    const minutes = Math.round(seconds / 60);
+    if (minutes < 60) return `${minutes}m ago`;
+    const hours = Math.round(minutes / 60);
+    if (hours < 24) return `${hours}h ago`;
+    const days = Math.round(hours / 24);
+    if (days < 30) return `${days}d ago`;
+    return new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  };
+
+  const renderCalendar = (contributions, total, savedAt) => {
+    const days = contributions
+      .filter((day) => day && typeof day.date === "string")
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    calendarGrid.textContent = "";
+    calendarMonths.textContent = "";
+
+    if (!days.length) {
+      calendarRoot.classList.add("is-offline");
+      calendarLabel.textContent = "Contribution data unavailable";
+      calendarUpdated.textContent = "";
+      calendarFallback.hidden = false;
+      return;
     }
-  })
-  .catch((error) => {
-    console.error("Could not load GitHub projects.", error);
-  });
 
-window.addEventListener("resize", () => {
-  if (reduceMotion || !projectLoopCards.length) return;
-  window.clearTimeout(projectLoopResizeTimeout);
-  projectLoopResizeTimeout = window.setTimeout(setupProjectLoop, 120);
-});
+    const first = new Date(`${days[0].date}T00:00:00`);
+    const offset = Number.isFinite(first.getTime()) ? first.getDay() : 0;
 
-if (!reduceMotion) {
-  animateHeadingTyping(document);
+    const cells = Array.from({ length: offset }, () => null);
+    days.forEach((day) => cells.push(day));
+    while (cells.length % 7 !== 0) cells.push(null);
 
-  const nameTyping = { characters: 0 };
-  const nameIntro = gsap.timeline();
-  nameIntro.to(nameTyping, {
-    characters: heroNameText.length,
-    duration: 0.75,
-    ease: "none",
-    onUpdate: () => renderHeroName(Math.round(nameTyping.characters)),
-  });
-  nameIntro.to(heroName, {
-    autoAlpha: 0,
-    duration: 0.06,
-    ease: "none",
-    repeat: 9,
-    yoyo: true,
-  }, "<");
+    const weeks = cells.length / 7;
+    calendarRoot.style.setProperty("--weeks", String(weeks));
 
-  gsap.fromTo(".hero-title", { yPercent: 0 }, {
-    yPercent: -35,
-    ease: "none",
-    immediateRender: false,
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-  });
-  gsap.fromTo(".hero-copy", { opacity: 1 }, {
-    opacity: 0.2,
-    ease: "none",
-    immediateRender: false,
-    scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-  });
+    const gridFragment = document.createDocumentFragment();
+    cells.forEach((day) => {
+      const cell = document.createElement("span");
+      cell.className = "calendar-cell";
+      cell.setAttribute("aria-hidden", "true");
 
-  const typing = { n: 0 };
-  gsap.to(typing, {
-    n: fullText.length,
-    ease: "none",
-    onUpdate: () => {
-      renderTyped(Math.round(typing.n));
-      typedSpan.style.filter = `blur(${6 * (1 - typing.n / fullText.length)}px)`;
-    },
-    scrollTrigger: {
-      trigger: typedEl,
-      start: "top 85%",
-      end: "top 45%",
-      scrub: 0.3,
-    },
-  });
+      if (!day) {
+        cell.classList.add("is-empty");
+      } else {
+        const level = Number.isFinite(day.level) ? Math.max(0, Math.min(4, day.level)) : 0;
+        const count = Number.isFinite(day.count) ? day.count : 0;
+        cell.classList.add(`level-${level}`);
+        cell.title = `${count} contribution${count === 1 ? "" : "s"} on ${formatDate(day.date)}`;
+      }
+
+      gridFragment.append(cell);
+    });
+    calendarGrid.append(gridFragment);
+
+    const labels = new Map();
+    labels.set(0, monthName(first));
+    days.forEach((day, index) => {
+      const date = new Date(`${day.date}T00:00:00`);
+      if (!Number.isFinite(date.getTime()) || date.getDate() !== 1) return;
+      const week = Math.floor((offset + index) / 7);
+      if (!labels.has(week)) labels.set(week, monthName(date));
+    });
+
+    let lastWeek = -3;
+    [...labels.entries()]
+      .sort((a, b) => a[0] - b[0])
+      .forEach(([week, name]) => {
+        if (week - lastWeek < 3) return;
+        const label = document.createElement("span");
+        label.textContent = name;
+        label.style.gridColumn = String(week + 1);
+        calendarMonths.append(label);
+        lastWeek = week;
+      });
+
+    const totalCount = Number.isFinite(total)
+      ? total
+      : days.reduce((sum, day) => sum + (Number.isFinite(day.count) ? day.count : 0), 0);
+
+    calendarTotal.textContent = `${totalCount.toLocaleString()} contribution${totalCount === 1 ? "" : "s"} in the last year`;
+    calendarGrid.setAttribute("aria-label", `GitHub contribution calendar: ${totalCount} contributions in the last year`);
+    calendarLabel.textContent = "Live from GitHub";
+    calendarUpdated.textContent = `Updated ${relativeTime(new Date(savedAt).toISOString())}`;
+    calendarFallback.hidden = true;
+    calendarRoot.classList.remove("is-offline");
+    calendarRoot.classList.add("is-live");
+
+    window.requestAnimationFrame(() => {
+      if (calendarScroll.scrollWidth > calendarScroll.clientWidth) {
+        calendarScroll.scrollLeft = calendarScroll.scrollWidth;
+      }
+    });
+  };
+
+  const readCache = () => {
+    try {
+      const raw = sessionStorage.getItem(cacheKey);
+      if (!raw) return null;
+      const cached = JSON.parse(raw);
+      if (!cached || !Array.isArray(cached.contributions)) return null;
+      if (Date.now() - cached.savedAt > cacheTtl) return null;
+      return cached;
+    } catch {
+      return null;
+    }
+  };
+
+  const showOffline = () => {
+    calendarRoot.classList.remove("is-live");
+    calendarRoot.classList.add("is-offline");
+    calendarLabel.textContent = "Contribution data unavailable";
+    calendarUpdated.textContent = "";
+    calendarFallback.hidden = false;
+  };
+
+  const loadCalendar = () => {
+    calendarLabel.textContent = "Loading contribution calendar…";
+
+    fetch(`https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(user)}?y=last`, {
+      headers: { Accept: "application/json" }
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error(`Contribution API responded ${response.status}`);
+        return response.json();
+      })
+      .then((data) => {
+        const contributions = Array.isArray(data.contributions) ? data.contributions : [];
+        const total = data.total && Number.isFinite(data.total.lastYear) ? data.total.lastYear : null;
+        const savedAt = Date.now();
+
+        try {
+          sessionStorage.setItem(cacheKey, JSON.stringify({ savedAt, contributions, total }));
+        } catch {
+          /* Cache is optional. */
+        }
+
+        renderCalendar(contributions, total, savedAt);
+      })
+      .catch(showOffline);
+  };
+
+  const cached = readCache();
+  if (cached) {
+    renderCalendar(cached.contributions, cached.total, cached.savedAt);
+  } else {
+    loadCalendar();
+  }
 }
+
+/* Small live local-time widget. */
+const localClock = document.querySelector("[data-local-clock]");
+const localZone = document.querySelector("[data-local-zone]");
+
+if (localClock) {
+  const timeFormatter = new Intl.DateTimeFormat(undefined, {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  });
+  const zoneFormatter = new Intl.DateTimeFormat(undefined, { timeZoneName: "short" });
+
+  const updateClock = () => {
+    const now = new Date();
+    const zone = zoneFormatter.formatToParts(now).find((part) => part.type === "timeZoneName");
+    localClock.dateTime = now.toISOString();
+    localClock.textContent = timeFormatter.format(now);
+    if (localZone) localZone.textContent = zone ? zone.value : "local";
+  };
+
+  updateClock();
+  window.setInterval(updateClock, 30_000);
+}
+
+const year = document.querySelector("#year");
+if (year) year.textContent = new Date().getFullYear();

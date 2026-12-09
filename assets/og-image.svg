@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Achxearon — AI-Assisted Frontend &amp; Backend Developer</title>
+  <desc id="desc">Dark portfolio card with the name Achxearon in a pixel font and a short description of an AI-assisted frontend and backend developer.</desc>
+  <defs>
+    <radialGradient id="glow" cx="0.9" cy="0.05" r="0.7">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.36"/>
+      <stop offset="0.55" stop-color="#818cf8" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.02" cy="1" r="0.6">
+      <stop offset="0" stop-color="#818cf8" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0a0a0d"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <text x="80" y="92" font-family="Silkscreen, Liberation Sans, Arial, sans-serif" font-size="26" font-weight="700" fill="#ffffff" opacity="0.8">achxearon<tspan fill="#818cf8">.</tspan></text>
+
+  <text x="80" y="300" font-family="Silkscreen, Liberation Sans, Arial, sans-serif" font-size="104" font-weight="700" fill="#ffffff">Achxearon</text>
+  <text x="84" y="358" font-family="Liberation Sans, Arial, sans-serif" font-size="30" fill="#b4b4bc">AI-assisted frontend &amp; backend developer</text>
+
+  <g font-family="Liberation Sans, Arial, sans-serif" font-size="20" fill="#d4d4dc">
+    <rect x="80" y="446" width="190" height="48" rx="24" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="175" y="477" text-anchor="middle">Room Scheduler</text>
+    <rect x="306" y="446" width="200" height="48" rx="24" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="406" y="477" text-anchor="middle">Discord Presence</text>
+    <rect x="542" y="446" width="130" height="48" rx="24" fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="607" y="477" text-anchor="middle">Portfolio</text>
+  </g>
+
+  <text x="1120" y="562" text-anchor="end" font-family="Liberation Mono, monospace" font-size="22" fill="#818cf8">achxearon.is-a.dev</text>
+  <line x1="80" y1="548" x2="1120" y2="548" stroke="#ffffff" stroke-opacity="0.12"/>
+</svg>

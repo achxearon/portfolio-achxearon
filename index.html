@@ -3,103 +3,400 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
-  <title>achxearon | Portfolio</title>
+  <script>
+    document.documentElement.classList.add("js");
+    window.setTimeout(function () {
+      if (!window.__achxPortfolioReady) document.documentElement.classList.remove("js");
+    }, 2000);
+  </script>
+  <title>Achxearon — AI-Assisted Frontend &amp; Backend Developer</title>
+  <meta name="description" content="Portfolio of Achxearon, an AI-assisted frontend and backend developer studying Industrial Technology and building practical web apps and tools with JavaScript, Node.js, and Linux.">
+  <link rel="canonical" href="https://achxearon.is-a.dev/">
+  <meta name="theme-color" content="#0a0a0d">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Achxearon">
+  <meta property="og:title" content="Achxearon — AI-Assisted Frontend &amp; Backend Developer">
+  <meta property="og:description" content="AI-assisted frontend and backend development by an Industrial Technology student.">
+  <meta property="og:url" content="https://achxearon.is-a.dev/">
+  <meta property="og:image" content="https://achxearon.is-a.dev/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Achxearon — AI-assisted frontend and backend developer.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Achxearon — AI-Assisted Frontend &amp; Backend Developer">
+  <meta name="twitter:description" content="AI-assisted frontend and backend development by an Industrial Technology student.">
+  <meta name="twitter:image" content="https://achxearon.is-a.dev/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Achxearon — AI-assisted frontend and backend developer.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=33">
-  <script>window.setTimeout(() => document.documentElement.classList.add("topo-background-loaded"), 1000);</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Silkscreen:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="skill-code" viewBox="0 0 16 16"><path d="m5 3-4 5 4 5 M11 3l4 5-4 5 M9 2 7 14"/></symbol>
+    <symbol id="skill-layers" viewBox="0 0 16 16"><path d="m8 2 6 3-6 3-6-3 6-3Z M2 8l6 3 6-3 M2 11l6 3 6-3"/></symbol>
+    <symbol id="skill-server" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="5" rx="1"/><rect x="2" y="9" width="12" height="5" rx="1"/><path d="M4.5 4.5h.01M7 4.5h4M4.5 11.5h.01M7 11.5h4"/></symbol>
+    <symbol id="skill-database" viewBox="0 0 16 16"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2v-9 M2.5 8c0 1.1 2.5 2 5.5 2s5.5-.9 5.5-2"/></symbol>
+    <symbol id="skill-branch" viewBox="0 0 16 16"><circle cx="4" cy="3" r="1.5"/><circle cx="12" cy="4" r="1.5"/><circle cx="4" cy="13" r="1.5"/><path d="M4 4.5v7 M12 5.5a4 4 0 0 1-4 4H4"/></symbol>
+    <symbol id="skill-terminal" viewBox="0 0 16 16"><rect x="1.5" y="2" width="13" height="12" rx="1"/><path d="m4 5 2.5 2L4 9 M8 9h3"/></symbol>
+    <symbol id="skill-film" viewBox="0 0 16 16"><rect x="2" y="2" width="12" height="12" rx="1"/><path d="M5 2v12 M11 2v12 M2 5h3 M11 5h3 M2 11h3 M11 11h3"/></symbol>
+    <symbol id="skill-pen" viewBox="0 0 16 16"><path d="m9.5 2 4.5 4.5-7.8 7.8-4.5.8.8-4.5L10.3 2.8a1.1 1.1 0 0 1 1.6 0Z M8.5 4 12 7.5"/></symbol>
+    <symbol id="skill-gamepad" viewBox="0 0 16 16"><path d="M5 4h6a3 3 0 0 1 3 3l.7 3.8a1.5 1.5 0 0 1-2.5 1.3L10 10H6l-2.2 2.1a1.5 1.5 0 0 1-2.5-1.3L2 7a3 3 0 0 1 3-3Z M5 6.5v3 M3.5 8h3 M10.5 7h.01M12 9h.01"/></symbol>
+    <symbol id="skill-figma" viewBox="0 0 16 16"><path d="M5 1.5h3v4H5a2 2 0 1 1 0-4Z M8 1.5h3a2 2 0 1 1 0 4H8v-4Z M5 5.5h3v4H5a2 2 0 1 1 0-4Z M8 5.5h3a2 2 0 1 1-2 2v-2Z M5 9.5h3v2.5a2 2 0 1 1-2-2v-.5Z"/></symbol>
+    <symbol id="skill-coffee" viewBox="0 0 16 16"><path d="M3 5h9v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V5Z M12 6h1a1.5 1.5 0 0 1 0 3h-1 M5 2c1 1 0 1.5 0 2 M8 2c1 1 0 1.5 0 2 M2 14h12"/></symbol>
+    <symbol id="skill-cube" viewBox="0 0 16 16"><path d="m8 1.5 6 3.2v6.6L8 14.5l-6-3.2V4.7l6-3.2Z M2 4.7l6 3.2 6-3.2 M8 7.9v6.6"/></symbol>
+  </svg>
   <div class="topo-background" aria-hidden="true"></div>
+  <div class="intro-sequence" data-intro-sequence aria-hidden="true" hidden>
+    <div class="intro-terminal">
+      <p class="intro-command"><span>$</span> ./start-portfolio</p>
+      <p class="intro-boot-line"><span class="boot-status">[ OK ]</span><span class="boot-message">Initializing interface</span></p>
+      <p class="intro-boot-line"><span class="boot-status">[ OK ]</span><span class="boot-message">Loading portfolio</span></p>
+      <p class="intro-boot-line"><span class="boot-status">[ OK ]</span><span class="boot-message" data-boot-message>Checking pixels</span></p>
+      <p class="intro-boot-line"><span class="boot-status">[ OK ]</span><span class="boot-message" data-boot-message>Warming up the cursor</span></p>
+      <p class="intro-boot-line"><span class="boot-status">[ OK ]</span><span class="boot-message">Session ready</span></p>
+    </div>
+  </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <a class="site-wordmark" href="#home">achxearon<span>.</span></a>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="Achxearon — home">&lt;/achxearon<span class="brand-mark">&gt;</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#beyond">Beyond</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
-  <main>
+
+  <main id="main">
     <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="hello" aria-label="Hello! I'm"><span class="hello-text">Hello!</span><span class="hello-im"> I'm</span></p>
-        <h1 class="hero-title" aria-label="&lt;/achxearon&gt;">
-          <span class="hero-name" aria-hidden="true"></span><span class="name-cursor" aria-hidden="true"></span>
-        </h1>
-        <p class="role">BIT CT2B Student - Meneses Campus</p>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <h2>more about me</h2>
-      <p>I'm a second-year Bachelor of Information Technology student and Linux user. I enjoy exploring new ideas, learning new things, and making time for opportunities that help me grow.</p>
-    </section>
-
-    <section class="skills" id="skills">
-      <h2>skills &amp; interests</h2>
-      <ul class="skill-list">
-        <li>Linux</li>
-        <li>Web development</li>
-        <li>Game development</li>
-        <li>Video editing</li>
-        <li>Graphic design</li>
-        <li>Gaming</li>
-        <li>Cybersecurity</li>
-        <li>Information technology</li>
-        <li>Exploring new tools</li>
-      </ul>
-    </section>
-
-    <section class="projects" id="projects">
-      <h2 class="projects-title">here's what I'm building</h2>
-      <div class="track">
-        <article class="card">
-          <div class="project-preview wide-banner-preview" aria-hidden="true">
-            <img src="assets/room-scheduler-banner.svg" alt="" loading="lazy">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>Open to opportunities</p>
+          <p class="hero-greeting">Hey, I'm</p>
+          <div class="hero-title-block">
+            <h1 aria-label="Achxearon"><span class="typed-text" data-text="&lt;/achxearon&gt;">&lt;/achxearon&gt;</span><span class="typed-caret" aria-hidden="true"></span></h1>
+            <div class="hero-title-meta">
+              <img class="hero-artwork" src="assets/icons.png" alt="Four monochrome abstract symbols" width="885" height="214">
+              <p class="hero-title-credit">Villena, Emmanuel M.</p>
+            </div>
           </div>
-          <h3>Room Scheduler</h3>
-          <p>A school project for scheduling rooms on a local campus.</p>
-          <span class="meta">HTML</span>
-          <a href="https://github.com/achxearon/room-scheduler" target="_blank" rel="noopener">View on GitHub</a>
-        </article>
-        <article class="card coming-soon-card">
-          <div class="project-preview wide-banner-preview" aria-hidden="true">
-            <img src="assets/coming-soon-banner.svg" alt="" loading="lazy">
+          <div class="hero-lead">
+            <p>I'm a second-year <span class="hero-chip"><svg class="hero-chip-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m1 5 7-3 7 3-7 3-7-3Z M4 7v3c2.3 1.6 5.7 1.6 8 0V7 M14 5v4"/></svg>Industrial Technology</span> student at Meneses Campus, learning to build software from the interface to the server. I work across <span class="hero-chip"><svg class="hero-chip-icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2" width="13" height="9" rx="1"/><path d="M5.5 14h5 M8 11v3"/></svg>frontend</span> and <span class="hero-chip"><svg class="hero-chip-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3-4 5 4 5 M11 3l4 5-4 5 M9 2 7 14"/></svg>backend</span>, with <span class="hero-chip"><svg class="hero-chip-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 9.5 6.5 14.5 8l-5 1.5-1.5 5-1.5-5L1.5 8l5-1.5L8 1.5Z M12.5 1.5l.5 1.5 1.5.5-1.5.5-.5 1.5L12 4l-1.5-.5L12 3l.5-1.5Z"/></svg>AI tools</span> as part of my workflow.</p>
+            <p>Outside of class, I spend most of my time on <span class="hero-chip"><svg class="hero-chip-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m5 3-4 5 4 5 M11 3l4 5-4 5 M9 2 7 14"/></svg>web development</span> and Linux. I like understanding how things work and getting better at building them.</p>
           </div>
-          <h3>Coming Soon</h3>
-          <p>A new project is in the works. Check back soon to see what's next.</p>
-          <span class="meta">In progress</span>
-        </article>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">View projects</a>
+            <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Quick facts">
+          <dl>
+            <div>
+              <dt>Studying</dt>
+              <dd>Industrial Technology · 2nd year<br>Meneses Campus</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>AI-assisted frontend &amp; backend<br>Linux &amp; security</dd>
+            </div>
+            <div>
+              <dt>Toolbox</dt>
+              <dd>HTML · CSS · JavaScript · Node.js</dd>
+            </div>
+          </dl>
+          <div class="hero-clock" aria-label="Local time">
+            <p class="hero-clock-label"><span class="hero-clock-dot" aria-hidden="true"></span>Local time</p>
+            <div class="hero-clock-readout">
+              <time data-local-clock>--:--</time>
+              <span data-local-zone></span>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="contact-heading">
-        <h2>contact me</h2>
+    <section class="section" id="about">
+      <div class="container split">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 — About</p>
+          <h2>Curious by default.</h2>
+        </div>
+        <div class="prose reveal">
+          <p>I'm an Industrial Technology student at Meneses Campus, working as an AI-assisted frontend and backend developer. I enjoy turning ideas into working software, whether that's a full room-booking system for my campus or a small Python tool that makes my desktop a little nicer.</p>
+          <p>Most of my time goes into web development and Linux. I'm also drawn to cybersecurity, game development, and visual design — and I spend some of that game-dev time tinkering with Minecraft mods and datapacks.</p>
+          <p>When I'm not studying or building, I'm usually playing games with friends. I'm always open to opportunities that help me grow as a developer — internships, collaborations, or a good problem worth solving.</p>
+        </div>
       </div>
-      <p class="discord-contact">
-        <a class="social-link" href="https://discord.com/users/1019571708849561610" target="_blank" rel="noopener" aria-label="Open Discord profile" title="Discord">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.2a18.7 18.7 0 0 0-4.6-1.4l-.6 1.2a17.2 17.2 0 0 0-4.8 0L9 3.8a18.7 18.7 0 0 0-4.6 1.4C1.5 9.5.7 13.7 1.1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 10.8 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-3.3-12.6ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
-        </a>
-        <a class="social-link" href="https://github.com/achxearon" target="_blank" rel="noopener" aria-label="Open GitHub profile" title="GitHub">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2.5 4.3 1.8.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3.1 1.1a10.7 10.7 0 0 1 5.7 0c2.2-1.5 3.1-1.1 3.1-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg>
-        </a>
-        <a class="social-link" href="https://t.me/achxea" target="_blank" rel="noopener" aria-label="Open Telegram profile" title="Telegram">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 3.6 18.5 20c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.2L5.2 13.2.1 11.6c-1.1-.4-1.1-1.1.2-1.6L20.2 2.4c.9-.3 1.8.2 1.6 1.2Z"/></svg>
-        </a>
-      </p>
-      <div class="contact-email-row">
-        <p>Email me at <a class="mail" href="mailto:achxearon@gmail.com">achxearon@gmail.com</a></p>
-        <img class="contact-icons" src="assets/icons.png" alt="Monochrome flask, vortex, radiation, and arrow icons" width="888" height="240">
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="eyebrow">02 — Projects</p>
+            <h2>Selected work</h2>
+          </div>
+          <a class="text-link" href="https://github.com/achxearon" target="_blank" rel="noopener">More on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <a class="project-media" href="https://achxearon.github.io/room-scheduler/login.html" target="_blank" rel="noopener" aria-label="Open the Room Scheduler live demo">
+              <img src="assets/room-scheduler-banner.svg" alt="Room Scheduler project banner" width="1200" height="300" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-heading">
+                <h3>Room Scheduler</h3>
+                <span class="project-kind">Web app</span>
+              </div>
+              <p>A campus room-booking app with login, live availability, and reservation management. The frontend runs on GitHub Pages and talks to an Express API backed by SQLite.</p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>SQLite</li>
+                <li>HTML/CSS</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://achxearon.github.io/room-scheduler/login.html" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+                <a href="https://github.com/achxearon/room-scheduler" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <a class="project-media" href="https://github.com/achxearon/Custom-Discord-Presence-Script" target="_blank" rel="noopener" aria-label="Open the Custom Discord Presence Script repository">
+              <img src="assets/discord-presence-banner.svg" alt="Custom Discord Presence Script project banner" width="1200" height="300" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-heading">
+                <h3>Discord Presence</h3>
+                <span class="project-kind">Desktop tool</span>
+              </div>
+              <p>A Linux Python script that sets a custom Discord Rich Presence from the terminal. It supports eight avatar states, detaches into the background, and reconnects when Discord restarts.</p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>Python</li>
+                <li>pypresence</li>
+                <li>Linux</li>
+                <li>CLI</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/achxearon/Custom-Discord-Presence-Script" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card reveal">
+            <a class="project-media" href="https://github.com/achxearon/portfolio-achxearon" target="_blank" rel="noopener" aria-label="Open this portfolio's source repository">
+              <img src="assets/portfolio-banner.svg" alt="Achxearon portfolio project banner" width="1200" height="300" loading="lazy">
+            </a>
+            <div class="project-body">
+              <div class="project-heading">
+                <h3>Portfolio</h3>
+                <span class="project-kind">Website</span>
+              </div>
+              <p>The site you're reading: a dark, pixel-accented portfolio built with semantic HTML, modern CSS, and a small amount of vanilla JavaScript — no frameworks and no build step.</p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+              </ul>
+              <div class="project-links">
+                <a href="https://github.com/achxearon/portfolio-achxearon" target="_blank" rel="noopener">Source <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="activity">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <p class="eyebrow">03 — GitHub</p>
+            <h2>Contribution calendar</h2>
+          </div>
+          <a class="text-link" href="https://github.com/achxearon" target="_blank" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="activity-panel reveal" data-github-calendar data-user="achxearon">
+          <div class="activity-head">
+            <p class="activity-status" role="status">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-calendar-label>GitHub contributions</span>
+            </p>
+            <p class="activity-updated" data-calendar-updated></p>
+          </div>
+
+          <div class="calendar-body">
+            <div class="calendar-scroll" tabindex="0" role="region" aria-label="Contribution calendar">
+              <div class="calendar-inner">
+                <div class="calendar-months" data-calendar-months aria-hidden="true"></div>
+                <div class="calendar-grid" data-calendar-grid role="img" aria-label="GitHub contribution calendar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="calendar-foot">
+            <p class="calendar-total" data-calendar-total></p>
+            <div class="calendar-legend" aria-hidden="true">
+              <span>Less</span>
+              <span class="calendar-cell level-0"></span>
+              <span class="calendar-cell level-1"></span>
+              <span class="calendar-cell level-2"></span>
+              <span class="calendar-cell level-3"></span>
+              <span class="calendar-cell level-4"></span>
+              <span>More</span>
+            </div>
+          </div>
+
+          <p class="activity-fallback" data-calendar-fallback hidden>Contribution data couldn't load right now. <a href="https://github.com/achxearon" target="_blank" rel="noopener">View it on GitHub <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">04 — Skills</p>
+          <h2>What I work with</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group reveal">
+            <h3>Web</h3>
+            <ul>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-code"/></svg>HTML</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-layers"/></svg>CSS</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-code"/></svg>JavaScript</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Backend &amp; tools</h3>
+            <ul>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-server"/></svg>Node.js</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-server"/></svg>Express</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-database"/></svg>SQLite</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-branch"/></svg>Git &amp; GitHub</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-code"/></svg>Python</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-terminal"/></svg>Linux</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Creative</h3>
+            <ul>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-film"/></svg>Video editing</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-film"/></svg>Alight Motion</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-pen"/></svg>Graphic design</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-layers"/></svg>Canva</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-figma"/></svg>Figma</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-gamepad"/></svg>Game design</li>
+            </ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Game dev</h3>
+            <ul>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-coffee"/></svg>Java</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-cube"/></svg>Fabric / Forge</li>
+              <li><svg class="skill-icon" viewBox="0 0 16 16" aria-hidden="true"><use href="#skill-terminal"/></svg>Datapacks &amp; commands</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section" id="beyond">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">05 — Beyond code</p>
+          <h2>Side quests.</h2>
+        </div>
+
+        <div class="beyond-grid">
+          <article class="beyond-card reveal">
+            <div class="beyond-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            </div>
+            <p class="beyond-kicker">Make mode</p>
+            <h3>Creative</h3>
+            <p>Video editing, graphic design, and the occasional game concept. I like making things look as good as they work.</p>
+          </article>
+
+          <article class="beyond-card reveal">
+            <div class="beyond-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 3.9 4.9l-.8 3.6a2.5 2.5 0 0 1-4.4 1.1L14 16h-4l-1.7 1.6a2.5 2.5 0 0 1-4.4-1.1l-.8-3.6A4 4 0 0 1 7 8Z"/><path d="M8 11v2M7 12h2M16 11h.01M18 13h.01"/></svg>
+            </div>
+            <p class="beyond-kicker">Play mode</p>
+            <h3>Gaming</h3>
+            <p>Co-op nights, sandbox games, and anything with a good progression loop. Gaming gives me a creative reset and the occasional project idea.</p>
+          </article>
+
+          <article class="beyond-card reveal">
+            <div class="beyond-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+            </div>
+            <p class="beyond-kicker">Tinker mode</p>
+            <h3>Linux &amp; security</h3>
+            <p>Customizing my setup, exploring security, and learning by breaking things and building them back better.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-copy">
+            <p class="eyebrow">06 — Contact</p>
+            <h2>Let's build something.</h2>
+            <p>I'm open to internships, collaborations, and interesting projects — especially anything involving web, games, or a good problem to solve. Email or Discord is the fastest way to reach me.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-dark" href="mailto:achxearon@gmail.com">achxearon@gmail.com</a>
+            <ul class="socials" aria-label="Social links">
+              <li>
+                <a href="https://github.com/achxearon" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.3.8-.6v-2.1c-3.1.7-3.8-1.3-3.8-1.3-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.7 1.1 1.7 1.1 1 .1.7 2.5 4.3 1.8.1-.7.4-1.2.7-1.5-2.5-.3-5.1-1.2-5.1-5.5 0-1.2.4-2.2 1.1-3-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 3.1 1.1a10.7 10.7 0 0 1 5.7 0c2.2-1.5 3.1-1.1 3.1-1.1.6 1.5.2 2.6.1 2.9.7.8 1.1 1.8 1.1 3 0 4.3-2.6 5.2-5.1 5.5.4.3.8 1 .8 2v3c0 .3.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/></svg>
+                  GitHub
+                </a>
+              </li>
+              <li>
+                <a href="https://discord.com/users/1019571708849561610" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 5.2a18.7 18.7 0 0 0-4.6-1.4l-.6 1.2a17.2 17.2 0 0 0-4.8 0L9 3.8a18.7 18.7 0 0 0-4.6 1.4C1.5 9.5.7 13.7 1.1 17.8a18.8 18.8 0 0 0 5.7 2.9l1.2-2a12 12 0 0 1-1.9-.9l.5-.4a13.4 13.4 0 0 0 10.8 0l.5.4a12 12 0 0 1-1.9.9l1.2 2a18.8 18.8 0 0 0 5.7-2.9c.5-4.8-.8-8.9-3.3-12.6ZM8.8 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.4 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+                  Discord
+                </a>
+              </li>
+              <li>
+                <a href="https://t.me/achxea" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 3.6 18.5 20c-.2 1.2-.9 1.5-1.9.9l-5.3-3.9-2.6 2.5c-.3.3-.5.5-1 .5l.4-5.4 9.8-8.9c.4-.4-.1-.6-.6-.2L5.2 13.2.1 11.6c-1.1-.4-1.1-1.1.2-1.6L20.2 2.4c.9-.3 1.8.2 1.6 1.2Z"/></svg>
+                  Telegram
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="script.js?v=29"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Achxearon</p>
+      <p>Built with HTML, CSS &amp; JavaScript</p>
+      <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
