@@ -963,10 +963,10 @@ main,
   --cell: 12px;
   --cell-gap: 4px;
   --calendar-0: rgba(255, 255, 255, 0.06);
-  --calendar-1: rgba(129, 140, 248, 0.3);
-  --calendar-2: rgba(129, 140, 248, 0.52);
-  --calendar-3: rgba(129, 140, 248, 0.76);
-  --calendar-4: #a5b4fc;
+  --calendar-1: rgba(34, 197, 94, 0.28);
+  --calendar-2: rgba(34, 197, 94, 0.5);
+  --calendar-3: rgba(34, 197, 94, 0.74);
+  --calendar-4: #4ade80;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
