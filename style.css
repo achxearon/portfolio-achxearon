@@ -406,28 +406,126 @@ main,
   position: relative;
 }
 
-.js .hero h1 .typed-text.is-typed {
-  animation: pixel-name-idle 3.8s steps(1, end) 1.2s infinite;
+.js .hero h1 {
+  animation: name-sprite-hop 3.4s steps(1, end) infinite;
 }
 
-.hero-title-block:hover .typed-text.is-typed {
-  animation-play-state: paused;
+.js .hero h1 .typed-text.is-typed {
+  animation: pixel-name-idle 1.8s steps(1, end) infinite;
+}
+
+.js .hero h1 .typed-text.is-typed::before {
+  position: absolute;
+  inset: -0.12em -0.06em;
+  z-index: 1;
+  background-image: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 0 1px, transparent 1px 4px);
+  background-size: 100% 4px;
+  mix-blend-mode: screen;
+  opacity: 0.6;
+  pointer-events: none;
+  content: "";
+  animation: name-scanlines 0.9s linear infinite;
+}
+
+.type-char {
+  display: inline-block;
+  animation: char-tetris-in 170ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes char-tetris-in {
+  0% {
+    opacity: 0;
+    transform: translateX(0.55em) scale(0.7);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(0) scale(1.14);
+  }
+  80% {
+    transform: translateX(0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes name-sprite-hop {
+  0%,
+  86%,
+  100% {
+    transform: translateY(0);
+  }
+  90% {
+    transform: translateY(-3px);
+  }
+  94% {
+    transform: translateY(1px);
+  }
+}
+
+@keyframes name-scanlines {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 4px;
+  }
 }
 
 @keyframes pixel-name-idle {
-  0%,
-  91%,
-  100% {
-    filter: none;
+  0% {
+    text-shadow: 2px 2px 0 rgba(129, 140, 248, 0.5), -1px -1px 0 rgba(34, 211, 238, 0.35);
+  }
+  14% {
+    text-shadow: -2px 2px 0 rgba(34, 211, 238, 0.45), 1px -1px 0 rgba(129, 140, 248, 0.45);
+  }
+  28% {
+    text-shadow: 2px -2px 0 rgba(129, 140, 248, 0.5), -2px 2px 0 rgba(34, 211, 238, 0.4);
+  }
+  42% {
+    text-shadow: 3px 0 0 rgba(34, 211, 238, 0.42), -1px 1px 0 rgba(129, 140, 248, 0.5);
+  }
+  56% {
+    text-shadow: -2px -2px 0 rgba(129, 140, 248, 0.55), 2px 1px 0 rgba(34, 211, 238, 0.38);
+  }
+  70% {
+    text-shadow: 1px 2px 0 rgba(34, 211, 238, 0.5), -2px -1px 0 rgba(129, 140, 248, 0.45);
+  }
+  84% {
+    text-shadow: -3px 0 0 rgba(34, 211, 238, 0.55), 3px 0 0 rgba(129, 140, 248, 0.45);
   }
   92% {
-    filter: drop-shadow(2px 0 0 rgba(34, 211, 238, 0.75));
+    text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.95), -2px -2px 0 rgba(34, 211, 238, 0.9), 0 0 14px rgba(129, 140, 248, 0.65);
   }
-  93% {
-    filter: drop-shadow(-2px 0 0 rgba(129, 140, 248, 0.8));
+  100% {
+    text-shadow: 2px 2px 0 rgba(129, 140, 248, 0.5), -1px -1px 0 rgba(34, 211, 238, 0.35);
   }
-  94% {
-    filter: none;
+}
+
+.name-pixel-burst {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.name-pixel-burst i {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  animation: name-pixel-pop 640ms cubic-bezier(0.16, 0.84, 0.3, 1) forwards;
+}
+
+@keyframes name-pixel-pop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(0.35);
   }
 }
 
@@ -1630,6 +1728,10 @@ main,
   .js .hero h1 .typed-text.is-typed {
     animation: none !important;
     filter: none;
+    text-shadow: none;
+  }
+  .js .hero h1 .typed-text.is-typed::before {
+    display: none;
   }
   .topo-background::before {
     transform: none;

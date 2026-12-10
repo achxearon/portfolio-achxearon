@@ -42,6 +42,7 @@ if (introSequence) {
         introSequence.classList.add("is-exiting");
         window.setTimeout(() => {
           introSequence.hidden = true;
+          document.dispatchEvent(new Event("portfolio:intro-done"));
         }, 300);
       }, 1800);
     });
@@ -70,18 +71,62 @@ if (typedName) {
   typedName.classList.add("is-typed");
 
   if (!reduceMotion) {
+    const characters = Array.from(fullName);
     let typedIndex = 0;
     typedName.textContent = "";
 
-    const typeNext = () => {
-      typedIndex += 1;
-      typedName.textContent = fullName.slice(0, typedIndex);
-      if (typedIndex < fullName.length) {
-        window.setTimeout(typeNext, 85);
+    const burstNamePixels = () => {
+      const bounds = typedName.getBoundingClientRect();
+      if (!bounds.width) return;
+
+      const burst = document.createElement("span");
+      burst.className = "name-pixel-burst";
+      burst.setAttribute("aria-hidden", "true");
+      burst.style.left = `${bounds.left}px`;
+      burst.style.top = `${bounds.top}px`;
+      burst.style.width = `${bounds.width}px`;
+      burst.style.height = `${bounds.height}px`;
+
+      const palette = ["#22d3ee", "#818cf8", "#a5b4fc", "#f4f4f6"];
+      for (let index = 0; index < 16; index += 1) {
+        const pixel = document.createElement("i");
+        const angle = (Math.PI * 2 * index) / 16 + Math.random() * 0.4;
+        const distance = 16 + Math.random() * 38;
+        pixel.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+        pixel.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
+        pixel.style.left = `${(bounds.width * (index + 0.5)) / 16}px`;
+        pixel.style.top = `${bounds.height / 2}px`;
+        pixel.style.background = palette[index % palette.length];
+        burst.append(pixel);
       }
+
+      document.body.append(burst);
+      window.setTimeout(() => burst.remove(), 800);
     };
 
-    window.setTimeout(typeNext, 350);
+    const beginTyping = () => {
+      const typeNext = () => {
+        const character = document.createElement("span");
+        character.className = "type-char";
+        character.textContent = characters[typedIndex];
+        typedName.append(character);
+        typedIndex += 1;
+        if (typedIndex < characters.length) {
+          window.setTimeout(typeNext, 50);
+        } else {
+          burstNamePixels();
+        }
+      };
+      typeNext();
+    };
+
+    if (introSequence && !introSequence.hidden) {
+      document.addEventListener("portfolio:intro-done", () => {
+        window.setTimeout(beginTyping, 80);
+      }, { once: true });
+    } else {
+      window.setTimeout(beginTyping, 350);
+    }
   }
 }
 
