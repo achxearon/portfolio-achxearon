@@ -36,16 +36,6 @@ https://achxearon.is-a.dev
     └── project banners + background artwork
 ```
 
-## Local development
-
-The site is fully static. Serve the repository with any static file server:
-
-```bash
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000`.
-
 ## Deployment
 
 Pushes to `main` deploy automatically to GitHub Pages through the workflow in
